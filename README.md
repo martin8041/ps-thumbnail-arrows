@@ -2,7 +2,7 @@
 
 A Photoshop script that adds an editable vector arrow to your thumbnail, with a live-preview dialog. Draw a path and the arrow follows it, or just aim it with Angle and Length.
 
-[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/KOFI_NAME)
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/martin8041)
 
 ![The seven built-in styles](docs/styles-preview.png)
 
@@ -30,7 +30,7 @@ Settings and your saved styles are kept in `%APPDATA%\ThumbnailArrows\settings.t
 
 ## Support the project
 
-If it speeds up your thumbnails, you can [buy me a coffee on Ko-fi](https://ko-fi.com/KOFI_NAME).
+If it speeds up your thumbnails, you can [buy me a coffee on Ko-fi](https://ko-fi.com/martin8041).
 
 ## Licence
 
