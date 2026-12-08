@@ -22,6 +22,8 @@ The result is one shape layer with layer styles, made in a single undo step, so 
 
 ## Install
 
+Download **`ThumbnailArrows-x.y.zip`** from the [latest release](https://github.com/martin8041/ps-thumbnail-arrows/releases/latest) and unzip it.
+
 **Windows:** right-click `install.ps1` > **Run with PowerShell** (it asks for admin to copy into Photoshop's Scripts folder), then restart Photoshop. The tool is under **File > Scripts > Thumbnail Arrows**. For a hotkey: Edit > Keyboard Shortcuts > Application Menus > File > Scripts.
 
 **Without installing (any OS):** File > Scripts > Browse... and pick `Thumbnail Arrows.jsx`.
