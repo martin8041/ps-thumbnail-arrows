@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in Thumbnail Arrows doesn't work
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Thanks for reporting! A screenshot of the dialog and the result helps a lot.
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part?
+    options:
+    - Arrow shape / styles
+    - Following a path
+    - Dialog / preview
+    - Install
+    - Other
+  validations:
+    required: true
+- type: input
+  id: photoshop
+  attributes:
+    label: Photoshop version
+    description: Help > About Photoshop.
+    placeholder: 2026 (27.0)
+  validations:
+    required: true
+- type: input
+  id: os
+  attributes:
+    label: Windows or macOS version
+  validations:
+    required: false
+- type: dropdown
+  id: mode
+  attributes:
+    label: Were you using a path?
+    options:
+    - No path
+    - Pen tool Work Path
+    - Saved path
+    - Marquee selection
+  validations:
+    required: false
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+    description: What did you do, step by step?
+    placeholder: '1. ...
+
+      2. ...
+
+      3. ...'
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What did you expect?
+  validations:
+    required: false
+- type: textarea
+  id: actual
+  attributes:
+    label: What happened instead?
+    description: Include any error message word for word.
+  validations:
+    required: true
+- type: textarea
+  id: extra
+  attributes:
+    label: Anything else?
+    description: Screenshots, files or links.
+  validations:
+    required: false
