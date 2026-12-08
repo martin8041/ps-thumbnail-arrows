@@ -11,7 +11,30 @@
 #target photoshop
 
 var TA = $.global.TA = {};
-TA.VERSION = "1.0";
+TA.VERSION = "1.1";
+TA.ISSUES_URL = "https://github.com/martin8041/ps-thumbnail-arrows/issues/new";
+
+// Opens a pre-filled GitHub bug report in the default browser.
+TA.reportProblem = function () {
+    var q = [["template", "bug_report.yml"], ["photoshop", app.version], ["os", $.os],
+             ["extra", "Thumbnail Arrows " + TA.VERSION]];
+    var parts = [];
+    for (var i = 0; i < q.length; i++) parts.push(q[i][0] + "=" + encodeURIComponent(q[i][1]));
+    var url = TA.ISSUES_URL + "?" + parts.join("&");
+    try {
+        var win = $.os.indexOf("Windows") === 0;
+        var f = new File(Folder.temp + (win ? "/ThumbnailArrows-report.url" : "/ThumbnailArrows-report.webloc"));
+        f.encoding = "UTF-8";
+        f.open("w");
+        if (win) f.write("[InternetShortcut]\r\nURL=" + url + "\r\n");
+        else f.write('<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>URL</key><string>' +
+                     url.replace(/&/g, "&amp;") + "</string></dict></plist>");
+        f.close();
+        if (!f.execute()) throw new Error("could not open the browser");
+    } catch (e) {
+        prompt("Open this link in your browser to report a problem:", url);
+    }
+};
 
 function cID(s) { return charIDToTypeID(s); }
 function sID(s) { return stringIDToTypeID(s); }
@@ -596,6 +619,9 @@ TA.dialog = function (ctx, S) {
     check(ft, "Preview", "preview");
     var status = ft.add("statictext", undefined, "", { truncate: "end" }); status.alignment = ["fill", "center"];
     status.base = "";
+    var rp = ft.add("button", undefined, "Report a problem...");
+    rp.helpTip = "Opens a bug report on GitHub with your Photoshop version already filled in.";
+    rp.onClick = function () { TA.reportProblem(); };
     var ok = ft.add("button", undefined, "Add Arrow", { name: "ok" });
     ft.add("button", undefined, "Cancel", { name: "cancel" });
 
